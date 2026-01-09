@@ -1,0 +1,5 @@
+DB_HOST=34.35.128.129 # Keep using this public IP for now
+DB_USER=roy
+DB_PASSWORD=onlineDb25!
+DB_NAME=smagok_db # This is the database name *inside* the instance
+DB_PORT=3306

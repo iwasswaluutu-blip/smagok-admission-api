@@ -1,0 +1,10 @@
+# MTN Mobile Money Configuration
+MTN_MERCHANT_CODE=YOUR_MTN_MERCHANT_CODE
+MTN_SUBSCRIPTION_KEY=YOUR_MTN_PRIMARY_SUBSCRIPTION_KEY
+MTN_API_SECRET=YOUR_MTN_API_SECRET
+MTN_ENVIRONMENT=sandbox  # or 'production'
+MTN_CALLBACK_URL=http://localhost:5000/api/payments/mtn/callback
+MTN_BASE_URL=https://sandbox.momodeveloper.mtn.com  # Sandbox URL
+
+# For production, use:
+# MTN_BASE_URL=https://momodeveloper.mtn.com

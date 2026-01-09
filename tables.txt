@@ -1,0 +1,51 @@
+cat > create_tables.sql << 'EOF'
+-- Create admissions table
+CREATE TABLE IF NOT EXISTS admissions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    admission_reference VARCHAR(100) UNIQUE NOT NULL,
+    first_name VARCHAR(100) NOT NULL,
+    other_names VARCHAR(200),
+    sex VARCHAR(10),
+    ple_uce_index_no VARCHAR(50),
+    former_school VARCHAR(200),
+    date_of_birth VARCHAR(20),
+    place_of_birth VARCHAR(200),
+    religion VARCHAR(100),
+    nationality VARCHAR(100) DEFAULT 'Ugandan',
+    home_district VARCHAR(100),
+    parent_guardian_name VARCHAR(200) NOT NULL,
+    parent_occupation VARCHAR(100),
+    parent_phone_no VARCHAR(20) NOT NULL,
+    parent_email VARCHAR(200),
+    home_address TEXT,
+    level VARCHAR(20),
+    class_applied VARCHAR(50),
+    most_recent_results TEXT,
+    interests TEXT,
+    health TEXT,
+    amount DECIMAL(10,2) DEFAULT 150000.00,
+    payment_status VARCHAR(20) DEFAULT 'PENDING',
+    admission_status VARCHAR(20) DEFAULT 'PENDING',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Create payment_transactions table
+CREATE TABLE IF NOT EXISTS payment_transactions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    transaction_id VARCHAR(100) UNIQUE NOT NULL,
+    admission_reference VARCHAR(100),
+    amount DECIMAL(10,2) NOT NULL,
+    payment_method VARCHAR(20),
+    phone_number VARCHAR(20),
+    status VARCHAR(20) DEFAULT 'PENDING',
+    provider VARCHAR(20),
+    student_name VARCHAR(200),
+    parent_email VARCHAR(200),
+    parent_name VARCHAR(200),
+    zenga_response TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (admission_reference) REFERENCES admissions(admission_reference) ON DELETE SET NULL
+);
+EOF

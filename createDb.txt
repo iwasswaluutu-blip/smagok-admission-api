@@ -1,0 +1,15 @@
+cat > setup_database.sh << 'EOF'
+#!/bin/bash
+# Create database if not exists
+gcloud sql databases create smagok_db --instance=smagok --quiet 2>/dev/null || true
+
+# Connect and create tables
+gcloud sql connect smagok --user=root --quiet << 'END_SQL'
+CREATE DATABASE IF NOT EXISTS smagok_db;
+USE smagok_db;
+$(cat create_tables.sql)
+SHOW TABLES;
+END_SQL
+EOF
+
+chmod +x setup_database.sh
